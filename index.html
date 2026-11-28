@@ -2513,6 +2513,36 @@
       .vs-total { padding: 16px 18px; }
       .vs-today { padding: 26px 18px 24px; }
     }
+
+    /* ---------- prêmio: teste grátis de 3 dias ---------- */
+    .ed-pz .ed { max-width: 760px; }
+    .pz-card { position: relative; text-align: center; padding: 64px 32px 40px; border-radius: 26px; background: radial-gradient(90% 70% at 50% 0%, rgba(250,204,21,.16), rgba(250,204,21,0) 60%), #0c0c10; border: 1px solid rgba(250,204,21,.28); overflow: hidden; }
+    .pz-card::before { content: ''; position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% -10%, rgba(250,204,21,.06) 0 6deg, transparent 6deg 18deg); pointer-events: none; }
+    .pz-card > * { position: relative; }
+    .pz-medal { width: 120px; height: 150px; margin: -24px auto 10px; position: relative; }
+    .pz-ribbon { position: absolute; left: 0; bottom: 0; width: 120px; height: 70px; }
+    .pz-coin { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 104px; height: 104px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 30%, #fff1a8, #facc15 45%, #b7860b 100%); box-shadow: inset 0 0 0 5px rgba(255,255,255,.35), inset 0 -6px 12px rgba(120,80,0,.45), 0 18px 40px -12px rgba(250,204,21,.65); animation: pzFloat 4s ease-in-out infinite; }
+    .pz-coin b { color: #3a2a00; font: 800 46px/0.9 var(--font-display); }
+    .pz-coin span { color: #3a2a00 !important; font: 800 11px/1 -apple-system, BlinkMacSystemFont, 'Inter', sans-serif !important; letter-spacing: .18em; text-transform: uppercase; margin-top: 2px; }
+    @keyframes pzFloat { 0%,100% { transform: translateX(-50%) translateY(0) rotate(-3deg); } 50% { transform: translateX(-50%) translateY(-6px) rotate(3deg); } }
+    .pz-eyebrow { margin: 0 0 10px; color: #facc15; font: 700 12px/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .18em; text-transform: uppercase; }
+    .pz-h { margin: 0 auto; }
+    .pz-lead { margin: 18px auto 0; max-width: 560px; }
+    .pz-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 30px 0 30px; padding: 0; }
+    .pz-steps li { padding: 16px 12px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); }
+    .pz-steps span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(250,204,21,.16); color: #facc15; font: 800 13px/1 -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; }
+    .pz-steps p { margin: 10px 0 0; color: #e7e7ec; font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; }
+    .pz-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: min(420px, 100%); padding: 18px 26px; border-radius: 999px; background: #facc15; color: #1a1300; text-decoration: none; font: 800 17px/1 -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; box-shadow: 0 16px 38px -14px rgba(250,204,21,.75), inset 0 1px 0 rgba(255,255,255,.5); transition: transform .2s, background .2s; }
+    .pz-cta:hover { background: #ffd93b; transform: translateY(-1px); }
+    .pz-cta svg { width: 20px; height: 20px; }
+    .pz-meta { margin: 14px 0 0; color: #8f8f9c; font: 500 13px/1.4 -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; }
+    .pz-meta a { color: #c9c9d1; margin-left: 8px; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 720px) {
+      .pz-card { padding: 52px 18px 30px; }
+      .pz-steps { grid-template-columns: 1fr; gap: 8px; text-align: left; }
+      .pz-steps li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+      .pz-steps p { margin: 0; }
+    }
     /* ---------- revelação dos textos ao rolar ---------- */
     html.rv-on .rv { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--rd, 0s); }
     html.rv-on .rv.in { opacity: 1; transform: none; }
@@ -3016,6 +3046,31 @@
   </section>
 
   <!-- FOOTER -->
+  <!-- ============ PRÊMIO: TESTE GRÁTIS DE 3 DIAS ============ -->
+  <section class="ed-sec ed-pz" id="premio">
+    <div class="ed">
+      <div class="pz-card">
+        <div class="pz-medal" aria-hidden="true">
+          <svg class="pz-ribbon" viewBox="0 0 120 70"><path d="M30 0h22l-14 70-12-14-16 4z" fill="#3b6ef5"/><path d="M90 0H68l14 70 12-14 16 4z" fill="#2a54c9"/></svg>
+          <div class="pz-coin"><b>3</b><span data-i18n="pz.days">dias</span></div>
+        </div>
+        <p class="pz-eyebrow" data-i18n="pz.eyebrow">Você chegou até o final</p>
+        <h2 class="ed-h pz-h" data-i18n-html="pz.title">Seu prêmio:<br><span class="blue">3 dias grátis.</span></h2>
+        <p class="ed-lead pz-lead" data-i18n="pz.lead">Quem lê até aqui merece testar antes de decidir. Baixa o dropSFX, instala e usa a biblioteca completa por 3 dias. Depois disso o plugin bloqueia. Se curtir, é só comprar pra liberar de vez.</p>
+        <ol class="pz-steps">
+          <li><span>1</span><p data-i18n="pz.s1">Baixa o plugin</p></li>
+          <li><span>2</span><p data-i18n="pz.s2">Instala no Premiere ou After Effects</p></li>
+          <li><span>3</span><p data-i18n="pz.s3">Usa tudo por 3 dias, sem cartão</p></li>
+        </ol>
+        <a class="pz-cta" id="pzDownload" href="https://github.com/RossottiVideomaker/SALEPAGE-DROPSFX/releases/latest/download/dropSFX-oficial.zip" download rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span data-i18n="pz.cta">Baixar o dropSFX grátis</span>
+        </a>
+        <p class="pz-meta"><span data-i18n="pz.meta">Premiere Pro e After Effects, 530 MB</span> <a href="/tutorial/" data-i18n="pz.how">Como instalar</a></p>
+      </div>
+    </div>
+  </section>
+
   <footer class="ed-foot">
     <div class="ed">
       <img class="ed-foot-logo" src="assets/logo.png" alt="dropSFX" />
@@ -3761,6 +3816,8 @@
   (function (X) { for (var l in X) for (var k in X[l]) I18N[l][k] = X[l][k]; })({"pt": {"promo.k": "Preço de boas-vindas", "promo.ends": "termina em", "promo.was": "Depois volta para R$ 127,79", "promo.sticky": "Preço de boas-vindas termina em"}, "en": {"promo.k": "Welcome price", "promo.ends": "ends in", "promo.was": "Then it goes back to $23.79", "promo.sticky": "Welcome price ends in"}, "es": {"promo.k": "Precio de bienvenida", "promo.ends": "termina en", "promo.was": "Después vuelve a US$ 23,79", "promo.sticky": "Precio de bienvenida termina en"}, "hi": {"promo.k": "वेलकम प्राइस", "promo.ends": "खत्म होगा", "promo.was": "उसके बाद कीमत US$ 23.79", "promo.sticky": "वेलकम प्राइस खत्म होगा"}});
 
   (function (X) { for (var l in X) for (var k in X[l]) I18N[l][k] = X[l][k]; })({"pt": {"vs.title": "Se eu cobrasse<br><span class='blue'>o que vale.</span>", "vs.lead": "Somando tudo o que entra no dropSFX, esse seria o preço justo.", "vs.1": "Biblioteca com 2.371 efeitos sonoros profissionais, organizados por categoria", "vs.1v": "R$ 497", "vs.2": "Painel nativo no Premiere, After Effects e DaVinci Resolve", "vs.2v": "R$ 297", "vs.3": "Pré escuta no hover, inserção em 2 cliques e arrastar pra timeline", "vs.3v": "R$ 147", "vs.4": "Comunidade com sons de outros editores, direto no painel", "vs.4v": "R$ 97", "vs.5": "Licença vitalícia, 100% royalty free, em até 2 máquinas", "vs.5v": "R$ 95", "vs.6": "Controle de ganho, pastas próprias e importação dos seus áudios", "vs.6v": "R$ 67", "vs.total": "Valor justo de tudo", "vs.totalv": "R$ 1.200", "vs.today": "Hoje você leva tudo isso por", "vs.cta": "Quero tudo isso", "vs.foot": "Pagamento único. Garantia de 7 dias."}, "en": {"vs.title": "If I charged<br><span class='blue'>what it's worth.</span>", "vs.lead": "Adding up everything that comes with dropSFX, this would be the fair price.", "vs.1": "Library of 2,371 professional sound effects, organized by category", "vs.1v": "$99", "vs.2": "Native panel for Premiere, After Effects and DaVinci Resolve", "vs.2v": "$59", "vs.3": "Hover preview, 2 click insert and drag to timeline", "vs.3v": "$29", "vs.4": "Community with sounds from other editors, right in the panel", "vs.4v": "$19", "vs.5": "Lifetime license, 100% royalty free, on up to 2 machines", "vs.5v": "$19", "vs.6": "Gain control, custom folders and import your own audio", "vs.6v": "$15", "vs.total": "Fair value of everything", "vs.totalv": "$240", "vs.today": "Today you get all of it for", "vs.cta": "I want all of it", "vs.foot": "Pay once. 7 day guarantee."}, "es": {"vs.title": "Si cobrara<br><span class='blue'>lo que vale.</span>", "vs.lead": "Sumando todo lo que viene con dropSFX, este sería el precio justo.", "vs.1": "Biblioteca con 2.371 efectos de sonido profesionales, organizados por categoría", "vs.1v": "US$ 99", "vs.2": "Panel nativo en Premiere, After Effects y DaVinci Resolve", "vs.2v": "US$ 59", "vs.3": "Preescucha al pasar el mouse, inserción en 2 clics y arrastrar a la timeline", "vs.3v": "US$ 29", "vs.4": "Comunidad con sonidos de otros editores, en el mismo panel", "vs.4v": "US$ 19", "vs.5": "Licencia de por vida, 100% libre de regalías, en hasta 2 equipos", "vs.5v": "US$ 19", "vs.6": "Control de ganancia, carpetas propias e importación de tus audios", "vs.6v": "US$ 15", "vs.total": "Valor justo de todo", "vs.totalv": "US$ 240", "vs.today": "Hoy te llevas todo por", "vs.cta": "Lo quiero todo", "vs.foot": "Pago único. Garantía de 7 días."}, "hi": {"vs.title": "अगर मैं इसकी<br><span class='blue'>असली कीमत लेता।</span>", "vs.lead": "dropSFX के साथ मिलने वाली हर चीज़ जोड़ें, तो यही सही कीमत होती।", "vs.1": "2,371 प्रोफ़ेशनल साउंड इफ़ेक्ट्स की लाइब्रेरी, कैटेगरी के हिसाब से", "vs.1v": "US$ 99", "vs.2": "Premiere, After Effects और DaVinci Resolve के लिए नेटिव पैनल", "vs.2v": "US$ 59", "vs.3": "होवर प्रीव्यू, 2 क्लिक में इन्सर्ट और टाइमलाइन पर ड्रैग", "vs.3v": "US$ 29", "vs.4": "दूसरे एडिटर्स के साउंड वाली कम्युनिटी, पैनल में ही", "vs.4v": "US$ 19", "vs.5": "लाइफ़टाइम लाइसेंस, 100% रॉयल्टी फ़्री, 2 मशीनों तक", "vs.5v": "US$ 19", "vs.6": "गेन कंट्रोल, अपने फ़ोल्डर और अपने ऑडियो इम्पोर्ट", "vs.6v": "US$ 15", "vs.total": "हर चीज़ की सही कीमत", "vs.totalv": "US$ 240", "vs.today": "आज यह सब मिलता है सिर्फ़", "vs.cta": "मुझे यह सब चाहिए", "vs.foot": "एक बार भुगतान। 7 दिन की गारंटी।"}});
+
+  (function (X) { for (var l in X) for (var k in X[l]) I18N[l][k] = X[l][k]; })({"pt": {"pz.eyebrow": "Você chegou até o final", "pz.title": "Seu prêmio:<br><span class='blue'>3 dias grátis.</span>", "pz.lead": "Quem lê até aqui merece testar antes de decidir. Baixa o dropSFX, instala e usa a biblioteca completa por 3 dias. Depois disso o plugin bloqueia. Se curtir, é só comprar pra liberar de vez.", "pz.s1": "Baixa o plugin", "pz.s2": "Instala no Premiere ou After Effects", "pz.s3": "Usa tudo por 3 dias, sem cartão", "pz.cta": "Baixar o dropSFX grátis", "pz.meta": "Premiere Pro e After Effects, 530 MB", "pz.how": "Como instalar", "pz.days": "dias"}, "en": {"pz.eyebrow": "You made it to the end", "pz.title": "Your reward:<br><span class='blue'>3 free days.</span>", "pz.lead": "If you read this far, you deserve to try it before deciding. Download dropSFX, install it and use the full library for 3 days. After that the plugin locks. If you like it, just buy it to unlock for good.", "pz.s1": "Download the plugin", "pz.s2": "Install it in Premiere or After Effects", "pz.s3": "Use everything for 3 days, no card", "pz.cta": "Download dropSFX free", "pz.meta": "Premiere Pro and After Effects, 530 MB", "pz.how": "How to install", "pz.days": "days"}, "es": {"pz.eyebrow": "Llegaste hasta el final", "pz.title": "Tu premio:<br><span class='blue'>3 días gratis.</span>", "pz.lead": "Si leíste hasta aquí, mereces probarlo antes de decidir. Descarga dropSFX, instálalo y usa la biblioteca completa por 3 días. Después el plugin se bloquea. Si te gusta, solo cómpralo para liberarlo para siempre.", "pz.s1": "Descarga el plugin", "pz.s2": "Instálalo en Premiere o After Effects", "pz.s3": "Usa todo por 3 días, sin tarjeta", "pz.cta": "Descargar dropSFX gratis", "pz.meta": "Premiere Pro y After Effects, 530 MB", "pz.how": "Cómo instalar", "pz.days": "días"}, "hi": {"pz.eyebrow": "आप आख़िर तक पहुँच गए", "pz.title": "आपका इनाम:<br><span class='blue'>3 दिन मुफ़्त।</span>", "pz.lead": "यहाँ तक पढ़ने वाले को फ़ैसला करने से पहले आज़माने का हक़ है। dropSFX डाउनलोड करें, इंस्टॉल करें और 3 दिन तक पूरी लाइब्रेरी इस्तेमाल करें। उसके बाद प्लगइन लॉक हो जाता है। पसंद आए तो हमेशा के लिए अनलॉक करने को ख़रीद लें।", "pz.s1": "प्लगइन डाउनलोड करें", "pz.s2": "Premiere या After Effects में इंस्टॉल करें", "pz.s3": "3 दिन सब कुछ इस्तेमाल करें, बिना कार्ड", "pz.cta": "dropSFX मुफ़्त डाउनलोड करें", "pz.meta": "Premiere Pro और After Effects, 530 MB", "pz.how": "कैसे इंस्टॉल करें", "pz.days": "दिन"}});
 
   // =====================================================================
   // LINKS DE CHECKOUT POR IDIOMA
@@ -4841,6 +4898,15 @@ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
   els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+<script>
+(function () {
+  var a = document.getElementById('pzDownload'); if (!a) return;
+  a.addEventListener('click', function () {
+    try { window.dropsfxTrack && dropsfxTrack('trial_download', 'premio', null, true); } catch (e) {}
+    try { window.dropsfxEvent && dropsfxEvent('Lead', { content_name: 'trial_3_dias' }); } catch (e) {}
+  });
 })();
 </script>
 </body>
