@@ -2543,6 +2543,22 @@
       .pz-steps li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
       .pz-steps p { margin: 0; }
     }
+
+    /* ---------- presente no final: aviso no hero + barra de progresso ---------- */
+    .hero-gift { display: inline-flex; align-items: center; gap: 9px; margin-top: 22px; padding: 9px 16px 9px 12px; border-radius: 999px; background: rgba(250,204,21,.10); border: 1px solid rgba(250,204,21,.35); color: #fde68a; font: 600 13.5px/1.25 -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; animation: fadeUp 1s 1.35s forwards; }
+    .hero-gift svg { width: 18px; height: 18px; flex: none; color: #facc15; animation: giftWiggle 2.8s 2.4s ease-in-out infinite; transform-origin: 50% 80%; }
+    .hero-gift-arrow { width: 8px; height: 8px; margin-left: 2px; border-right: 2px solid #facc15; border-bottom: 2px solid #facc15; transform: rotate(45deg) translate(-2px,-2px); animation: giftBob 1.6s ease-in-out infinite; }
+    @keyframes giftWiggle { 0%,70%,100% { transform: rotate(0); } 76% { transform: rotate(-14deg); } 82% { transform: rotate(12deg); } 88% { transform: rotate(-8deg); } 94% { transform: rotate(5deg); } }
+    @keyframes giftBob { 0%,100% { transform: rotate(45deg) translate(-2px,-2px); } 50% { transform: rotate(45deg) translate(1px,1px); } }
+    @media (max-width: 720px) { .hero-gift { font-size: 13px; white-space: nowrap; } }
+    .gift-progress { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: flex; align-items: center; gap: 8px; padding: 0 12px calc(10px + env(safe-area-inset-bottom)); pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; }
+    .gift-progress.show { opacity: 1; transform: none; }
+    .gp-track { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; backdrop-filter: blur(6px); }
+    .gp-fill { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #3b6ef5, #facc15); border-radius: 4px; }
+    .gp-gift { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #16140c; border: 1px solid rgba(250,204,21,.45); color: #facc15; box-shadow: 0 6px 18px -6px rgba(250,204,21,.6); transition: transform .3s; }
+    .gp-gift svg { width: 16px; height: 16px; }
+    .gift-progress.near .gp-gift { animation: giftWiggle 1.4s ease-in-out infinite; }
+    .gift-progress.done { opacity: 0; }
     /* ---------- revelação dos textos ao rolar ---------- */
     html.rv-on .rv { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--rd, 0s); }
     html.rv-on .rv.in { opacity: 1; transform: none; }
@@ -2718,6 +2734,8 @@
     </div>
   </nav>
 
+  <div class="gift-progress" id="giftProgress" aria-hidden="true"><div class="gp-track"><i class="gp-fill"></i></div><span class="gp-gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span></div>
+
   <!-- ============ HERO ============ -->
   <section class="scene" id="hero">
     <div class="hero-bg-video">
@@ -2759,6 +2777,7 @@
             target="_blank" rel="noopener"><span data-i18n="hero.cta">Comprar</span> <span class="arr">→</span></a>
         </div>
       </div>
+      <div class="hero-gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span data-i18n="gift.hint">Tem um presente no final da página</span><i class="hero-gift-arrow" aria-hidden="true"></i></div>
     </div>
   </section>
 
@@ -3818,6 +3837,8 @@
   (function (X) { for (var l in X) for (var k in X[l]) I18N[l][k] = X[l][k]; })({"pt": {"vs.title": "Se eu cobrasse<br><span class='blue'>o que vale.</span>", "vs.lead": "Somando tudo o que entra no dropSFX, esse seria o preço justo.", "vs.1": "Biblioteca com 2.371 efeitos sonoros profissionais, organizados por categoria", "vs.1v": "R$ 497", "vs.2": "Painel nativo no Premiere, After Effects e DaVinci Resolve", "vs.2v": "R$ 297", "vs.3": "Pré escuta no hover, inserção em 2 cliques e arrastar pra timeline", "vs.3v": "R$ 147", "vs.4": "Comunidade com sons de outros editores, direto no painel", "vs.4v": "R$ 97", "vs.5": "Licença vitalícia, 100% royalty free, em até 2 máquinas", "vs.5v": "R$ 95", "vs.6": "Controle de ganho, pastas próprias e importação dos seus áudios", "vs.6v": "R$ 67", "vs.total": "Valor justo de tudo", "vs.totalv": "R$ 1.200", "vs.today": "Hoje você leva tudo isso por", "vs.cta": "Quero tudo isso", "vs.foot": "Pagamento único. Garantia de 7 dias."}, "en": {"vs.title": "If I charged<br><span class='blue'>what it's worth.</span>", "vs.lead": "Adding up everything that comes with dropSFX, this would be the fair price.", "vs.1": "Library of 2,371 professional sound effects, organized by category", "vs.1v": "$99", "vs.2": "Native panel for Premiere, After Effects and DaVinci Resolve", "vs.2v": "$59", "vs.3": "Hover preview, 2 click insert and drag to timeline", "vs.3v": "$29", "vs.4": "Community with sounds from other editors, right in the panel", "vs.4v": "$19", "vs.5": "Lifetime license, 100% royalty free, on up to 2 machines", "vs.5v": "$19", "vs.6": "Gain control, custom folders and import your own audio", "vs.6v": "$15", "vs.total": "Fair value of everything", "vs.totalv": "$240", "vs.today": "Today you get all of it for", "vs.cta": "I want all of it", "vs.foot": "Pay once. 7 day guarantee."}, "es": {"vs.title": "Si cobrara<br><span class='blue'>lo que vale.</span>", "vs.lead": "Sumando todo lo que viene con dropSFX, este sería el precio justo.", "vs.1": "Biblioteca con 2.371 efectos de sonido profesionales, organizados por categoría", "vs.1v": "US$ 99", "vs.2": "Panel nativo en Premiere, After Effects y DaVinci Resolve", "vs.2v": "US$ 59", "vs.3": "Preescucha al pasar el mouse, inserción en 2 clics y arrastrar a la timeline", "vs.3v": "US$ 29", "vs.4": "Comunidad con sonidos de otros editores, en el mismo panel", "vs.4v": "US$ 19", "vs.5": "Licencia de por vida, 100% libre de regalías, en hasta 2 equipos", "vs.5v": "US$ 19", "vs.6": "Control de ganancia, carpetas propias e importación de tus audios", "vs.6v": "US$ 15", "vs.total": "Valor justo de todo", "vs.totalv": "US$ 240", "vs.today": "Hoy te llevas todo por", "vs.cta": "Lo quiero todo", "vs.foot": "Pago único. Garantía de 7 días."}, "hi": {"vs.title": "अगर मैं इसकी<br><span class='blue'>असली कीमत लेता।</span>", "vs.lead": "dropSFX के साथ मिलने वाली हर चीज़ जोड़ें, तो यही सही कीमत होती।", "vs.1": "2,371 प्रोफ़ेशनल साउंड इफ़ेक्ट्स की लाइब्रेरी, कैटेगरी के हिसाब से", "vs.1v": "US$ 99", "vs.2": "Premiere, After Effects और DaVinci Resolve के लिए नेटिव पैनल", "vs.2v": "US$ 59", "vs.3": "होवर प्रीव्यू, 2 क्लिक में इन्सर्ट और टाइमलाइन पर ड्रैग", "vs.3v": "US$ 29", "vs.4": "दूसरे एडिटर्स के साउंड वाली कम्युनिटी, पैनल में ही", "vs.4v": "US$ 19", "vs.5": "लाइफ़टाइम लाइसेंस, 100% रॉयल्टी फ़्री, 2 मशीनों तक", "vs.5v": "US$ 19", "vs.6": "गेन कंट्रोल, अपने फ़ोल्डर और अपने ऑडियो इम्पोर्ट", "vs.6v": "US$ 15", "vs.total": "हर चीज़ की सही कीमत", "vs.totalv": "US$ 240", "vs.today": "आज यह सब मिलता है सिर्फ़", "vs.cta": "मुझे यह सब चाहिए", "vs.foot": "एक बार भुगतान। 7 दिन की गारंटी।"}});
 
   (function (X) { for (var l in X) for (var k in X[l]) I18N[l][k] = X[l][k]; })({"pt": {"pz.eyebrow": "Você chegou até o final", "pz.title": "Seu prêmio:<br><span class='blue'>3 dias grátis.</span>", "pz.lead": "Quem lê até aqui merece testar antes de decidir. Baixa o dropSFX, instala e usa a biblioteca completa por 3 dias. Depois disso o plugin bloqueia. Se curtir, é só comprar pra liberar de vez.", "pz.s1": "Baixa o plugin", "pz.s2": "Instala no Premiere ou After Effects", "pz.s3": "Usa tudo por 3 dias, sem cartão", "pz.cta": "Baixar o dropSFX grátis", "pz.meta": "Premiere Pro e After Effects, 530 MB", "pz.how": "Como instalar", "pz.days": "dias"}, "en": {"pz.eyebrow": "You made it to the end", "pz.title": "Your reward:<br><span class='blue'>3 free days.</span>", "pz.lead": "If you read this far, you deserve to try it before deciding. Download dropSFX, install it and use the full library for 3 days. After that the plugin locks. If you like it, just buy it to unlock for good.", "pz.s1": "Download the plugin", "pz.s2": "Install it in Premiere or After Effects", "pz.s3": "Use everything for 3 days, no card", "pz.cta": "Download dropSFX free", "pz.meta": "Premiere Pro and After Effects, 530 MB", "pz.how": "How to install", "pz.days": "days"}, "es": {"pz.eyebrow": "Llegaste hasta el final", "pz.title": "Tu premio:<br><span class='blue'>3 días gratis.</span>", "pz.lead": "Si leíste hasta aquí, mereces probarlo antes de decidir. Descarga dropSFX, instálalo y usa la biblioteca completa por 3 días. Después el plugin se bloquea. Si te gusta, solo cómpralo para liberarlo para siempre.", "pz.s1": "Descarga el plugin", "pz.s2": "Instálalo en Premiere o After Effects", "pz.s3": "Usa todo por 3 días, sin tarjeta", "pz.cta": "Descargar dropSFX gratis", "pz.meta": "Premiere Pro y After Effects, 530 MB", "pz.how": "Cómo instalar", "pz.days": "días"}, "hi": {"pz.eyebrow": "आप आख़िर तक पहुँच गए", "pz.title": "आपका इनाम:<br><span class='blue'>3 दिन मुफ़्त।</span>", "pz.lead": "यहाँ तक पढ़ने वाले को फ़ैसला करने से पहले आज़माने का हक़ है। dropSFX डाउनलोड करें, इंस्टॉल करें और 3 दिन तक पूरी लाइब्रेरी इस्तेमाल करें। उसके बाद प्लगइन लॉक हो जाता है। पसंद आए तो हमेशा के लिए अनलॉक करने को ख़रीद लें।", "pz.s1": "प्लगइन डाउनलोड करें", "pz.s2": "Premiere या After Effects में इंस्टॉल करें", "pz.s3": "3 दिन सब कुछ इस्तेमाल करें, बिना कार्ड", "pz.cta": "dropSFX मुफ़्त डाउनलोड करें", "pz.meta": "Premiere Pro और After Effects, 530 MB", "pz.how": "कैसे इंस्टॉल करें", "pz.days": "दिन"}});
+
+  (function (X) { for (var l in X) for (var k in X[l]) I18N[l][k] = X[l][k]; })({"pt": {"gift.hint": "Tem um presente no final da página"}, "en": {"gift.hint": "There's a gift at the end of the page"}, "es": {"gift.hint": "Hay un regalo al final de la página"}, "hi": {"gift.hint": "पेज के आख़िर में आपके लिए तोहफ़ा है"}});
 
   // =====================================================================
   // LINKS DE CHECKOUT POR IDIOMA
@@ -4907,6 +4928,26 @@ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting
     try { window.dropsfxTrack && dropsfxTrack('trial_download', 'premio', null, true); } catch (e) {}
     try { window.dropsfxEvent && dropsfxEvent('Lead', { content_name: 'trial_3_dias' }); } catch (e) {}
   });
+})();
+</script>
+<script>
+// barra de progresso até o presente do final
+(function () {
+  var bar = document.getElementById('giftProgress'), goal = document.getElementById('premio');
+  if (!bar || !goal) return;
+  var fill = bar.querySelector('.gp-fill'), raf = 0;
+  function upd() {
+    raf = 0;
+    var y = window.scrollY || document.documentElement.scrollTop, vh = window.innerHeight;
+    var end = goal.getBoundingClientRect().top + y - vh * 0.5;
+    var p = Math.max(0, Math.min(1, y / Math.max(1, end)));
+    fill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    bar.classList.toggle('show', y > vh * 0.6);
+    bar.classList.toggle('near', p > 0.85 && p < 1);
+    bar.classList.toggle('done', p >= 1);
+  }
+  window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  window.addEventListener('resize', upd); upd();
 })();
 </script>
 </body>
