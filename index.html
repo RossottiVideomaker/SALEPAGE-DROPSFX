@@ -2968,16 +2968,6 @@
   </footer>
 
   <!-- MOBILE STICKY CTA -->
-  <div class="sticky-cta" id="stickyCta">
-    <div>
-      <div class="sc-price" data-i18n="sticky.price">Pagamento único</div>
-      <span class="sc-label" data-i18n="sticky.label">Vitalício, garantia de 7 dias</span>
-      <span class="sc-label sc-promo" hidden><span data-i18n="promo.sticky">Preço de boas-vindas termina em</span> <b class="promo-clock">10:00</b></span>
-    </div>
-    <a href="https://pay.kiwify.com.br/uzVAstc?utm_source=site&utm_medium=sticky&utm_campaign=dropsfx"
-      class="sc-btn js-buy-cta" data-position="sticky" data-i18n="sticky.btn"
-      target="_blank" rel="noopener">Comprar</a>
-  </div>
 
   <!-- Rolagem suave (Lenis). Se o CDN falhar, a página rola normalmente. -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -4016,7 +4006,6 @@
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    if (window.matchMedia('(max-width:720px)').matches) document.body.classList.add('has-sticky');
     onScroll();
   })();
 
