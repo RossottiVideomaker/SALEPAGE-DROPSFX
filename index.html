@@ -2479,6 +2479,40 @@
     .ed-card .promo-t b { color: #ff6b63 !important; font: 700 14px/1 ui-monospace, 'SF Mono', Menlo, monospace !important; letter-spacing: .02em !important; }
     .promo-was { margin: 0 0 6px; color: #8f8f9c; font: 500 13px/1.3 -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; }
     .sc-promo b { font-size: 13px; }
+
+    /* ---------- pitch final: tudo o que você leva ---------- */
+    .ed-vs .ed { max-width: 760px; }
+    .vs-receipt { margin-top: 36px; border-radius: 22px; background: #0c0c10; border: 1px solid rgba(255,255,255,.12); overflow: hidden; }
+    .vs-list { list-style: none; margin: 0; padding: 10px 26px; }
+    .vs-list li { display: flex; align-items: baseline; gap: 12px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .vs-list li:last-child { border-bottom: 0; }
+    .vs-i { flex: 0 1 auto; color: #e7e7ec; font: 500 15.5px/1.45 -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; }
+    .vs-dots { flex: 1 1 24px; min-width: 24px; border-bottom: 1.5px dotted rgba(255,255,255,.22); transform: translateY(-5px); }
+    .vs-v { flex: none; color: #8f8f9c; font: 600 14px/1 ui-monospace, 'SF Mono', Menlo, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .vs-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 26px; background: rgba(255,255,255,.035); border-top: 1px dashed rgba(255,255,255,.2); color: #c9c9d1; font: 600 15px/1.3 -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; }
+    .vs-total b { color: #fff; font: 800 22px/1 ui-monospace, 'SF Mono', Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .vs-today { padding: 30px 26px 28px; text-align: center; background: radial-gradient(120% 120% at 50% 0%, rgba(59,110,245,.22), rgba(59,110,245,0) 60%); border-top: 1px solid rgba(255,255,255,.1); }
+    .vs-today-k { margin: 0; color: #c9c9d1; font: 500 16px/1.3 -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; }
+    .vs-price { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 10px 0 22px; }
+    .vs-price b { color: #fff; font: 800 clamp(44px, 8vw, 64px)/1 var(--font-display); letter-spacing: -.02em; }
+    .vs-price b small { font-size: .36em; font-weight: 600; opacity: .7; margin-right: .2em; vertical-align: .35em; }
+    .vs-price span { color: #7aa2ff; font: 600 12px/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .vs-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: min(420px, 100%); padding: 18px 26px; border-radius: 999px; background: #E5322D; color: #fff; text-decoration: none; font: 700 17px/1 -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; box-shadow: 0 16px 38px -14px rgba(229,50,45,.8), inset 0 1px 0 rgba(255,255,255,.25); transition: transform .2s, background .2s; }
+    .vs-cta:hover { background: #f0443f; transform: translateY(-1px); }
+    .vs-cta svg { width: 18px; height: 18px; transition: transform .2s; }
+    .vs-cta:hover svg { transform: translateX(3px); }
+    .vs-timer { display: none; margin: 16px 0 0; color: #c9c9d1; font: 500 13.5px/1.3 -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; }
+    html.promo-on .vs-timer { display: block; }
+    .vs-timer i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ff5a52; margin-right: 8px; vertical-align: 1px; animation: promoPulse 1.6s infinite; }
+    .vs-timer b { color: #ff6b63; font: 700 14px/1 ui-monospace, 'SF Mono', Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .vs-foot { margin: 14px 0 0; color: #8f8f9c; font: 500 13px/1.4 -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; }
+    @media (max-width: 720px) {
+      .vs-list { padding: 4px 18px; }
+      .vs-list li { padding: 14px 0; gap: 10px; }
+      .vs-i { font-size: 14.5px; }
+      .vs-total { padding: 16px 18px; }
+      .vs-today { padding: 26px 18px 24px; }
+    }
     /* ---------- revelação dos textos ao rolar ---------- */
     html.rv-on .rv { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--rd, 0s); }
     html.rv-on .rv.in { opacity: 1; transform: none; }
@@ -2859,6 +2893,78 @@
     </div>
   </section>
 
+  <!-- ============ FAQ ============ -->
+  <section class="ed-sec ed-faq" id="faq">
+    <div class="ed ed-faq-grid">
+      <h2 class="ed-h ed-faq-title" data-i18n-html="faq.title"><span class="fill">Tudo que perguntam.</span></h2>
+      <div class="faq-wrap">
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q"><span data-i18n="faq.q1">Funciona em qual versão do Premiere Pro?</span> <span class="plus">+</span></div>
+          <div class="faq-a" data-i18n="faq.a1">Compatível com Adobe Premiere Pro CC 2020 em diante, no Mac (Intel e Apple Silicon) e no Windows 10/11.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q"><span data-i18n="faq.q2">Como insiro um som na timeline?</span> <span class="plus">+</span></div>
+          <div class="faq-a" data-i18n="faq.a2">Do jeito que preferir: duplo clique joga o som no playhead, ou use o botão Inserir. Pelo teclado, as setas navegam e o Enter insere; Shift+Enter coloca no seu in point. E você ainda escolhe o ganho (-12 / 0 / +6 dB) antes de inserir.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q"><span data-i18n="faq.q3">Posso ouvir antes de inserir?</span> <span class="plus">+</span></div>
+          <div class="faq-a" data-i18n="faq.a3">Sim. Basta passar o mouse sobre o som (sem clicar) que ele toca na hora, com forma de onda visual. É a forma mais rápida de varrer vários sons e achar o certo.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q"><span data-i18n="faq.q4">É pagamento único ou mensalidade?</span> <span class="plus">+</span></div>
+          <div class="faq-a" data-i18n="faq.a4">100% pagamento único. Você compra uma vez e usa para sempre, sem mensalidade e sem renovação. O valor da condição atual aparece na página de checkout.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q"><span data-i18n="faq.q5">Posso usar em projetos comerciais?</span> <span class="plus">+</span></div>
+          <div class="faq-a" data-i18n="faq.a5">Sim. Todos os sons são 100% royalty free para qualquer uso comercial: YouTube monetizado, comerciais, filme, jingle, jogo.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q"><span data-i18n="faq.q6">Posso criar pastas e importar meus sons?</span> <span class="plus">+</span></div>
+          <div class="faq-a" data-i18n="faq.a6">Sim. Além das 18 categorias prontas, você cria pastas próprias com cores, importa seus áudios e arrasta sons entre as pastas. O painel ainda monta uma aba "Top" com os sons que você mais usa.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q"><span data-i18n="faq.q7">Em quantas máquinas posso instalar?</span> <span class="plus">+</span></div>
+          <div class="faq-a" data-i18n="faq.a7">Até 2 máquinas simultaneamente, Mac e/ou Windows. Pode desativar e mover quando quiser.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q"><span data-i18n="faq.q8">Como recebo o produto?</span> <span class="plus">+</span></div>
+          <div class="faq-a" data-i18n="faq.a8">Acesso imediato. Após o pagamento, você recebe por email o link de download e os dados pra criar sua conta. Faça login no painel e toda a biblioteca fica disponível.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q"><span data-i18n="faq.q9">E se eu não gostar?</span> <span class="plus">+</span></div>
+          <div class="faq-a" data-i18n="faq.a9">7 dias para testar. Se não rolar, devolvemos 100%. Basta mandar email, sem questionário.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <!-- ============ PITCH FINAL: TUDO O QUE VOCÊ LEVA ============ -->
+  <section class="ed-sec ed-vs" id="valor">
+    <div class="ed">
+      <h2 class="ed-h" data-i18n-html="vs.title">Se eu cobrasse<br><span class="blue">o que vale.</span></h2>
+      <p class="ed-lead" data-i18n="vs.lead">Somando tudo o que entra no dropSFX, esse seria o preço justo.</p>
+      <div class="vs-receipt">
+        <ul class="vs-list">
+          <li><span class="vs-i" data-i18n="vs.1">Biblioteca com 2.371 efeitos sonoros profissionais, organizados por categoria</span><span class="vs-dots" aria-hidden="true"></span><span class="vs-v" data-i18n="vs.1v">R$ 497</span></li>
+          <li><span class="vs-i" data-i18n="vs.2">Painel nativo no Premiere, After Effects e DaVinci Resolve</span><span class="vs-dots" aria-hidden="true"></span><span class="vs-v" data-i18n="vs.2v">R$ 297</span></li>
+          <li><span class="vs-i" data-i18n="vs.3">Pré escuta no hover, inserção em 2 cliques e arrastar pra timeline</span><span class="vs-dots" aria-hidden="true"></span><span class="vs-v" data-i18n="vs.3v">R$ 147</span></li>
+          <li><span class="vs-i" data-i18n="vs.4">Comunidade com sons de outros editores, direto no painel</span><span class="vs-dots" aria-hidden="true"></span><span class="vs-v" data-i18n="vs.4v">R$ 97</span></li>
+          <li><span class="vs-i" data-i18n="vs.5">Licença vitalícia, 100% royalty free, em até 2 máquinas</span><span class="vs-dots" aria-hidden="true"></span><span class="vs-v" data-i18n="vs.5v">R$ 95</span></li>
+          <li><span class="vs-i" data-i18n="vs.6">Controle de ganho, pastas próprias e importação dos seus áudios</span><span class="vs-dots" aria-hidden="true"></span><span class="vs-v" data-i18n="vs.6v">R$ 67</span></li>
+        </ul>
+        <div class="vs-total"><span data-i18n="vs.total">Valor justo de tudo</span><b data-i18n="vs.totalv">R$ 1.200</b></div>
+        <div class="vs-today">
+          <p class="vs-today-k" data-i18n="vs.today">Hoje você leva tudo isso por</p>
+          <div class="vs-price"><b data-i18n-html="pricing.price"><small>12x de</small> R$ 9,08</b><span data-i18n="pricing.priceNote">ou R$ 87,76 à vista</span></div>
+          <a href="https://pay.kiwify.com.br/uzVAstc" class="vs-cta js-buy-cta" data-position="value_stack" target="_blank" rel="noopener"><span data-i18n="vs.cta">Quero tudo isso</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="vs-timer"><i></i><span data-i18n="promo.sticky">Preço de boas-vindas termina em</span> <b class="promo-clock">10:00</b></p>
+          <p class="vs-foot" data-i18n="vs.foot">Pagamento único. Garantia de 7 dias.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ OFERTA ============ -->
   <section class="ed-sec ed-price" id="comprar">
     <div class="ed ed-price-grid">
@@ -2910,52 +3016,6 @@
     </div>
   </section>
 
-  <!-- ============ FAQ ============ -->
-  <section class="ed-sec ed-faq" id="faq">
-    <div class="ed ed-faq-grid">
-      <h2 class="ed-h ed-faq-title" data-i18n-html="faq.title"><span class="fill">Tudo que perguntam.</span></h2>
-      <div class="faq-wrap">
-        <div class="faq-item" onclick="this.classList.toggle('open')">
-          <div class="faq-q"><span data-i18n="faq.q1">Funciona em qual versão do Premiere Pro?</span> <span class="plus">+</span></div>
-          <div class="faq-a" data-i18n="faq.a1">Compatível com Adobe Premiere Pro CC 2020 em diante, no Mac (Intel e Apple Silicon) e no Windows 10/11.</div>
-        </div>
-        <div class="faq-item" onclick="this.classList.toggle('open')">
-          <div class="faq-q"><span data-i18n="faq.q2">Como insiro um som na timeline?</span> <span class="plus">+</span></div>
-          <div class="faq-a" data-i18n="faq.a2">Do jeito que preferir: duplo clique joga o som no playhead, ou use o botão Inserir. Pelo teclado, as setas navegam e o Enter insere; Shift+Enter coloca no seu in point. E você ainda escolhe o ganho (-12 / 0 / +6 dB) antes de inserir.</div>
-        </div>
-        <div class="faq-item" onclick="this.classList.toggle('open')">
-          <div class="faq-q"><span data-i18n="faq.q3">Posso ouvir antes de inserir?</span> <span class="plus">+</span></div>
-          <div class="faq-a" data-i18n="faq.a3">Sim. Basta passar o mouse sobre o som (sem clicar) que ele toca na hora, com forma de onda visual. É a forma mais rápida de varrer vários sons e achar o certo.</div>
-        </div>
-        <div class="faq-item" onclick="this.classList.toggle('open')">
-          <div class="faq-q"><span data-i18n="faq.q4">É pagamento único ou mensalidade?</span> <span class="plus">+</span></div>
-          <div class="faq-a" data-i18n="faq.a4">100% pagamento único. Você compra uma vez e usa para sempre, sem mensalidade e sem renovação. O valor da condição atual aparece na página de checkout.</div>
-        </div>
-        <div class="faq-item" onclick="this.classList.toggle('open')">
-          <div class="faq-q"><span data-i18n="faq.q5">Posso usar em projetos comerciais?</span> <span class="plus">+</span></div>
-          <div class="faq-a" data-i18n="faq.a5">Sim. Todos os sons são 100% royalty free para qualquer uso comercial: YouTube monetizado, comerciais, filme, jingle, jogo.</div>
-        </div>
-        <div class="faq-item" onclick="this.classList.toggle('open')">
-          <div class="faq-q"><span data-i18n="faq.q6">Posso criar pastas e importar meus sons?</span> <span class="plus">+</span></div>
-          <div class="faq-a" data-i18n="faq.a6">Sim. Além das 18 categorias prontas, você cria pastas próprias com cores, importa seus áudios e arrasta sons entre as pastas. O painel ainda monta uma aba "Top" com os sons que você mais usa.</div>
-        </div>
-        <div class="faq-item" onclick="this.classList.toggle('open')">
-          <div class="faq-q"><span data-i18n="faq.q7">Em quantas máquinas posso instalar?</span> <span class="plus">+</span></div>
-          <div class="faq-a" data-i18n="faq.a7">Até 2 máquinas simultaneamente, Mac e/ou Windows. Pode desativar e mover quando quiser.</div>
-        </div>
-        <div class="faq-item" onclick="this.classList.toggle('open')">
-          <div class="faq-q"><span data-i18n="faq.q8">Como recebo o produto?</span> <span class="plus">+</span></div>
-          <div class="faq-a" data-i18n="faq.a8">Acesso imediato. Após o pagamento, você recebe por email o link de download e os dados pra criar sua conta. Faça login no painel e toda a biblioteca fica disponível.</div>
-        </div>
-        <div class="faq-item" onclick="this.classList.toggle('open')">
-          <div class="faq-q"><span data-i18n="faq.q9">E se eu não gostar?</span> <span class="plus">+</span></div>
-          <div class="faq-a" data-i18n="faq.a9">7 dias para testar. Se não rolar, devolvemos 100%. Basta mandar email, sem questionário.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
   <footer class="ed-foot">
     <div class="ed">
       <img class="ed-foot-logo" src="assets/logo.png" alt="dropSFX" />
@@ -3699,6 +3759,8 @@
   (function (X) { for (var l in X) for (var k in X[l]) I18N[l][k] = X[l][k]; })({"pt": {"tm.title": "Quem já usa<br><span class='blue'>parou de perder tempo.</span>", "tm.client": "Cliente dropSFX", "tm.note": "Prints reais do WhatsApp. Números escondidos por privacidade."}, "en": {"tm.title": "People using it<br><span class='blue'>stopped wasting time.</span>", "tm.client": "dropSFX customer", "tm.note": "Real WhatsApp screenshots. Numbers hidden for privacy."}, "es": {"tm.title": "Quien ya lo usa<br><span class='blue'>dejó de perder tiempo.</span>", "tm.client": "Cliente dropSFX", "tm.note": "Capturas reales de WhatsApp. Números ocultos por privacidad."}, "hi": {"tm.title": "जो इसे इस्तेमाल करते हैं<br><span class='blue'>अब समय नहीं गँवाते।</span>", "tm.client": "dropSFX ग्राहक", "tm.note": "असली WhatsApp स्क्रीनशॉट। प्राइवेसी के लिए नंबर छिपाए गए हैं।"}});
 
   (function (X) { for (var l in X) for (var k in X[l]) I18N[l][k] = X[l][k]; })({"pt": {"promo.k": "Preço de boas-vindas", "promo.ends": "termina em", "promo.was": "Depois volta para R$ 127,79", "promo.sticky": "Preço de boas-vindas termina em"}, "en": {"promo.k": "Welcome price", "promo.ends": "ends in", "promo.was": "Then it goes back to $23.79", "promo.sticky": "Welcome price ends in"}, "es": {"promo.k": "Precio de bienvenida", "promo.ends": "termina en", "promo.was": "Después vuelve a US$ 23,79", "promo.sticky": "Precio de bienvenida termina en"}, "hi": {"promo.k": "वेलकम प्राइस", "promo.ends": "खत्म होगा", "promo.was": "उसके बाद कीमत US$ 23.79", "promo.sticky": "वेलकम प्राइस खत्म होगा"}});
+
+  (function (X) { for (var l in X) for (var k in X[l]) I18N[l][k] = X[l][k]; })({"pt": {"vs.title": "Se eu cobrasse<br><span class='blue'>o que vale.</span>", "vs.lead": "Somando tudo o que entra no dropSFX, esse seria o preço justo.", "vs.1": "Biblioteca com 2.371 efeitos sonoros profissionais, organizados por categoria", "vs.1v": "R$ 497", "vs.2": "Painel nativo no Premiere, After Effects e DaVinci Resolve", "vs.2v": "R$ 297", "vs.3": "Pré escuta no hover, inserção em 2 cliques e arrastar pra timeline", "vs.3v": "R$ 147", "vs.4": "Comunidade com sons de outros editores, direto no painel", "vs.4v": "R$ 97", "vs.5": "Licença vitalícia, 100% royalty free, em até 2 máquinas", "vs.5v": "R$ 95", "vs.6": "Controle de ganho, pastas próprias e importação dos seus áudios", "vs.6v": "R$ 67", "vs.total": "Valor justo de tudo", "vs.totalv": "R$ 1.200", "vs.today": "Hoje você leva tudo isso por", "vs.cta": "Quero tudo isso", "vs.foot": "Pagamento único. Garantia de 7 dias."}, "en": {"vs.title": "If I charged<br><span class='blue'>what it's worth.</span>", "vs.lead": "Adding up everything that comes with dropSFX, this would be the fair price.", "vs.1": "Library of 2,371 professional sound effects, organized by category", "vs.1v": "$99", "vs.2": "Native panel for Premiere, After Effects and DaVinci Resolve", "vs.2v": "$59", "vs.3": "Hover preview, 2 click insert and drag to timeline", "vs.3v": "$29", "vs.4": "Community with sounds from other editors, right in the panel", "vs.4v": "$19", "vs.5": "Lifetime license, 100% royalty free, on up to 2 machines", "vs.5v": "$19", "vs.6": "Gain control, custom folders and import your own audio", "vs.6v": "$15", "vs.total": "Fair value of everything", "vs.totalv": "$240", "vs.today": "Today you get all of it for", "vs.cta": "I want all of it", "vs.foot": "Pay once. 7 day guarantee."}, "es": {"vs.title": "Si cobrara<br><span class='blue'>lo que vale.</span>", "vs.lead": "Sumando todo lo que viene con dropSFX, este sería el precio justo.", "vs.1": "Biblioteca con 2.371 efectos de sonido profesionales, organizados por categoría", "vs.1v": "US$ 99", "vs.2": "Panel nativo en Premiere, After Effects y DaVinci Resolve", "vs.2v": "US$ 59", "vs.3": "Preescucha al pasar el mouse, inserción en 2 clics y arrastrar a la timeline", "vs.3v": "US$ 29", "vs.4": "Comunidad con sonidos de otros editores, en el mismo panel", "vs.4v": "US$ 19", "vs.5": "Licencia de por vida, 100% libre de regalías, en hasta 2 equipos", "vs.5v": "US$ 19", "vs.6": "Control de ganancia, carpetas propias e importación de tus audios", "vs.6v": "US$ 15", "vs.total": "Valor justo de todo", "vs.totalv": "US$ 240", "vs.today": "Hoy te llevas todo por", "vs.cta": "Lo quiero todo", "vs.foot": "Pago único. Garantía de 7 días."}, "hi": {"vs.title": "अगर मैं इसकी<br><span class='blue'>असली कीमत लेता।</span>", "vs.lead": "dropSFX के साथ मिलने वाली हर चीज़ जोड़ें, तो यही सही कीमत होती।", "vs.1": "2,371 प्रोफ़ेशनल साउंड इफ़ेक्ट्स की लाइब्रेरी, कैटेगरी के हिसाब से", "vs.1v": "US$ 99", "vs.2": "Premiere, After Effects और DaVinci Resolve के लिए नेटिव पैनल", "vs.2v": "US$ 59", "vs.3": "होवर प्रीव्यू, 2 क्लिक में इन्सर्ट और टाइमलाइन पर ड्रैग", "vs.3v": "US$ 29", "vs.4": "दूसरे एडिटर्स के साउंड वाली कम्युनिटी, पैनल में ही", "vs.4v": "US$ 19", "vs.5": "लाइफ़टाइम लाइसेंस, 100% रॉयल्टी फ़्री, 2 मशीनों तक", "vs.5v": "US$ 19", "vs.6": "गेन कंट्रोल, अपने फ़ोल्डर और अपने ऑडियो इम्पोर्ट", "vs.6v": "US$ 15", "vs.total": "हर चीज़ की सही कीमत", "vs.totalv": "US$ 240", "vs.today": "आज यह सब मिलता है सिर्फ़", "vs.cta": "मुझे यह सब चाहिए", "vs.foot": "एक बार भुगतान। 7 दिन की गारंटी।"}});
 
   // =====================================================================
   // LINKS DE CHECKOUT POR IDIOMA
